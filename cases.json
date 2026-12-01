@@ -1,0 +1,219 @@
+[
+  {
+    "id": "R01-T01",
+    "requirement_id": "R01",
+    "interface": "slugify",
+    "technique": "equivalence partitioning",
+    "text": "Hello, World!",
+    "options": {},
+    "expected": "hello-world",
+    "reason": "Ordinary title with uppercase letters, spacing and punctuation."
+  },
+  {
+    "id": "R01-T02",
+    "requirement_id": "R01",
+    "interface": "slugify",
+    "technique": "equivalence partitioning",
+    "text": " \t ",
+    "options": {},
+    "expected": "",
+    "reason": "Whitespace-only class."
+  },
+  {
+    "id": "R01-T03",
+    "requirement_id": "R01",
+    "interface": "slugify",
+    "technique": "equivalence partitioning",
+    "text": "!!!",
+    "options": {},
+    "expected": "",
+    "reason": "Punctuation-only class."
+  },
+  {
+    "id": "R01-T04",
+    "requirement_id": "R01",
+    "interface": "slugify",
+    "technique": "equivalence partitioning",
+    "text": "",
+    "options": {},
+    "expected": "",
+    "reason": "Empty input class."
+  },
+  {
+    "id": "R02-T01",
+    "requirement_id": "R02",
+    "interface": "slugify",
+    "technique": "2 x 2 option combinations",
+    "text": "Hello World!",
+    "options": {
+      "lowercase": true,
+      "separator": "-"
+    },
+    "expected": "hello-world",
+    "reason": "Default lowercase and hyphen."
+  },
+  {
+    "id": "R02-T02",
+    "requirement_id": "R02",
+    "interface": "slugify",
+    "technique": "2 x 2 option combinations",
+    "text": "Hello World!",
+    "options": {
+      "lowercase": true,
+      "separator": "_"
+    },
+    "expected": "hello_world",
+    "reason": "Lowercase and custom separator."
+  },
+  {
+    "id": "R02-T03",
+    "requirement_id": "R02",
+    "interface": "slugify",
+    "technique": "2 x 2 option combinations",
+    "text": "Hello World!",
+    "options": {
+      "lowercase": false,
+      "separator": "-"
+    },
+    "expected": "Hello-World",
+    "reason": "Preserve case and retain hyphen."
+  },
+  {
+    "id": "R02-T04",
+    "requirement_id": "R02",
+    "interface": "slugify",
+    "technique": "2 x 2 option combinations",
+    "text": "Hello World!",
+    "options": {
+      "lowercase": false,
+      "separator": "_"
+    },
+    "expected": "Hello_World",
+    "reason": "Preserve case with custom separator."
+  },
+  {
+    "id": "R03-T01",
+    "requirement_id": "R03",
+    "interface": "slugify",
+    "technique": "boundary value analysis",
+    "text": "ABC DEF",
+    "options": {
+      "max_length": 6
+    },
+    "expected": "abc-de",
+    "reason": "One character below the normalised length of seven."
+  },
+  {
+    "id": "R03-T02",
+    "requirement_id": "R03",
+    "interface": "slugify",
+    "technique": "boundary value analysis",
+    "text": "ABC DEF",
+    "options": {
+      "max_length": 7
+    },
+    "expected": "abc-def",
+    "reason": "At the normalised length of seven."
+  },
+  {
+    "id": "R03-T03",
+    "requirement_id": "R03",
+    "interface": "slugify",
+    "technique": "boundary value analysis",
+    "text": "ABC DEF",
+    "options": {
+      "max_length": 8
+    },
+    "expected": "abc-def",
+    "reason": "One character above the normalised length of seven."
+  },
+  {
+    "id": "R04-T01",
+    "requirement_id": "R04",
+    "interface": "smart_truncate",
+    "technique": "paired whole-word and character truncation",
+    "text": "alpha beta",
+    "options": {
+      "max_length": 7,
+      "word_boundary": false
+    },
+    "expected": "alpha b",
+    "reason": "With the option off, a limit of seven can cut through a word."
+  },
+  {
+    "id": "R04-T02",
+    "requirement_id": "R04",
+    "interface": "smart_truncate",
+    "technique": "paired whole-word and character truncation",
+    "text": "alpha beta",
+    "options": {
+      "max_length": 7,
+      "word_boundary": true
+    },
+    "expected": "alpha",
+    "reason": "With the option on, the first complete word fits."
+  },
+  {
+    "id": "R04-T03",
+    "requirement_id": "R04",
+    "interface": "smart_truncate",
+    "technique": "paired whole-word and character truncation",
+    "text": "alpha beta",
+    "options": {
+      "max_length": 10,
+      "word_boundary": true
+    },
+    "expected": "alpha beta",
+    "reason": "A limit of ten can fit both complete words."
+  },
+  {
+    "id": "R05-T01",
+    "requirement_id": "R05",
+    "interface": "cli",
+    "technique": "end-to-end normal and error paths",
+    "args": [
+      "--max-length",
+      "7",
+      "--word-boundary",
+      "--",
+      "Alpha beta"
+    ],
+    "expected": {
+      "exit_code": 0,
+      "stdout": "alpha\n"
+    },
+    "reason": "A valid invocation parses both flags and prints the transformed text."
+  },
+  {
+    "id": "R05-T02",
+    "requirement_id": "R05",
+    "interface": "cli",
+    "technique": "end-to-end normal and error paths",
+    "args": [
+      "--max-length",
+      "oops",
+      "--",
+      "Alpha beta"
+    ],
+    "expected": {
+      "exit_code": 2,
+      "stdout": "",
+      "stderr_contains": "--max-length"
+    },
+    "reason": "A noninteger limit is rejected by the CLI argument parser."
+  },
+  {
+    "id": "R06-T01",
+    "requirement_id": "R06",
+    "interface": "slugify",
+    "technique": "functional test",
+    "text": "The Quick Fox",
+    "options": {
+      "stopwords": [
+        "the"
+      ]
+    },
+    "expected": "quick-fox",
+    "reason": "Check that the configured stopword is removed."
+  }
+]
