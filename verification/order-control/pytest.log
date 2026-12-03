@@ -1,0 +1,15 @@
+....F                                                                    [100%]
+================================== FAILURES ===================================
+_____________________ test_documented_behaviour[R03-I02] ______________________
+tests\test_documented_behaviour.py:120: in test_documented_behaviour
+    assert actual == expected
+E   AssertionError: assert {'helper_inpu..., 'slug': 'a'} == {'helper_inpu...'slug': 'a-b'}
+E     
+E     Differing items:
+E     {'helper_inputs': ['A!!! B C']} != {'helper_inputs': ['a-b-c']}
+E     {'slug': 'a'} != {'slug': 'a-b'}
+E     Use -v to get more diff
+- generated xml file: C:\CodexScratch\st-integration-20261202-qyaee6qu\improved\evidence\order-control-20261202T162052.912357Z\pytest.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_documented_behaviour.py::test_documented_behaviour[R03-I02]
+1 failed, 4 passed in 0.10s

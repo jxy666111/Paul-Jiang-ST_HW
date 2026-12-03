@@ -1,0 +1,88 @@
+[
+  {
+    "name": "test_documented_behaviour[R03-I01]",
+    "outcome": "passed",
+    "case_id": "R03-I01",
+    "requirement_id": "R03",
+    "technique": "paired integration test for normalisation and truncation",
+    "interface": "traced_slugify",
+    "expected": {
+      "slug": "a-b-c",
+      "helper_inputs": []
+    },
+    "actual": {
+      "slug": "a-b-c",
+      "helper_inputs": []
+    }
+  },
+  {
+    "name": "test_documented_behaviour[R03-I02]",
+    "outcome": "passed",
+    "case_id": "R03-I02",
+    "requirement_id": "R03",
+    "technique": "paired integration test for normalisation and truncation",
+    "interface": "traced_slugify",
+    "expected": {
+      "slug": "a-b",
+      "helper_inputs": [
+        "a-b-c"
+      ]
+    },
+    "actual": {
+      "slug": "a-b",
+      "helper_inputs": [
+        "a-b-c"
+      ]
+    }
+  },
+  {
+    "name": "test_documented_behaviour[R07-T01]",
+    "outcome": "passed",
+    "case_id": "R07-T01",
+    "requirement_id": "R07",
+    "technique": "paired integration test for entity decoding and punctuation removal",
+    "interface": "slugify",
+    "expected": "rock-roll",
+    "actual": "rock-roll"
+  },
+  {
+    "name": "test_documented_behaviour[R07-T02]",
+    "outcome": "passed",
+    "case_id": "R07-T02",
+    "requirement_id": "R07",
+    "technique": "paired integration test for entity decoding and punctuation removal",
+    "interface": "slugify",
+    "expected": "rock-amp-roll",
+    "actual": "rock-amp-roll"
+  },
+  {
+    "name": "test_documented_behaviour[R09-T01]",
+    "outcome": "passed",
+    "case_id": "R09-T01",
+    "requirement_id": "R09",
+    "technique": "controlled integration test for replacements, stopwords and truncation",
+    "interface": "slugify",
+    "expected": "vip",
+    "actual": "vip"
+  },
+  {
+    "name": "test_documented_behaviour[R09-T02]",
+    "outcome": "passed",
+    "case_id": "R09-T02",
+    "requirement_id": "R09",
+    "technique": "controlled integration test for replacements, stopwords and truncation",
+    "interface": "slugify",
+    "expected": "the",
+    "actual": "the"
+  },
+  {
+    "name": "test_documented_behaviour[R09-T03]",
+    "outcome": "passed",
+    "case_id": "R09-T03",
+    "requirement_id": "R09",
+    "technique": "controlled integration test for replacements, stopwords and truncation",
+    "interface": "slugify",
+    "expected": "fox",
+    "actual": "fox"
+  }
+]

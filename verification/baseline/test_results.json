@@ -1,0 +1,187 @@
+[
+  {
+    "name": "test_documented_behaviour[R01-T01]",
+    "outcome": "passed",
+    "case_id": "R01-T01",
+    "requirement_id": "R01",
+    "technique": "equivalence partitioning",
+    "interface": "slugify",
+    "expected": "hello-world",
+    "actual": "hello-world"
+  },
+  {
+    "name": "test_documented_behaviour[R01-T02]",
+    "outcome": "passed",
+    "case_id": "R01-T02",
+    "requirement_id": "R01",
+    "technique": "equivalence partitioning",
+    "interface": "slugify",
+    "expected": "",
+    "actual": ""
+  },
+  {
+    "name": "test_documented_behaviour[R01-T03]",
+    "outcome": "passed",
+    "case_id": "R01-T03",
+    "requirement_id": "R01",
+    "technique": "equivalence partitioning",
+    "interface": "slugify",
+    "expected": "",
+    "actual": ""
+  },
+  {
+    "name": "test_documented_behaviour[R01-T04]",
+    "outcome": "passed",
+    "case_id": "R01-T04",
+    "requirement_id": "R01",
+    "technique": "equivalence partitioning",
+    "interface": "slugify",
+    "expected": "",
+    "actual": ""
+  },
+  {
+    "name": "test_documented_behaviour[R02-T01]",
+    "outcome": "passed",
+    "case_id": "R02-T01",
+    "requirement_id": "R02",
+    "technique": "2 x 2 option combinations",
+    "interface": "slugify",
+    "expected": "hello-world",
+    "actual": "hello-world"
+  },
+  {
+    "name": "test_documented_behaviour[R02-T02]",
+    "outcome": "passed",
+    "case_id": "R02-T02",
+    "requirement_id": "R02",
+    "technique": "2 x 2 option combinations",
+    "interface": "slugify",
+    "expected": "hello_world",
+    "actual": "hello_world"
+  },
+  {
+    "name": "test_documented_behaviour[R02-T03]",
+    "outcome": "passed",
+    "case_id": "R02-T03",
+    "requirement_id": "R02",
+    "technique": "2 x 2 option combinations",
+    "interface": "slugify",
+    "expected": "Hello-World",
+    "actual": "Hello-World"
+  },
+  {
+    "name": "test_documented_behaviour[R02-T04]",
+    "outcome": "passed",
+    "case_id": "R02-T04",
+    "requirement_id": "R02",
+    "technique": "2 x 2 option combinations",
+    "interface": "slugify",
+    "expected": "Hello_World",
+    "actual": "Hello_World"
+  },
+  {
+    "name": "test_documented_behaviour[R03-T01]",
+    "outcome": "passed",
+    "case_id": "R03-T01",
+    "requirement_id": "R03",
+    "technique": "boundary value analysis",
+    "interface": "slugify",
+    "expected": "abc-de",
+    "actual": "abc-de"
+  },
+  {
+    "name": "test_documented_behaviour[R03-T02]",
+    "outcome": "passed",
+    "case_id": "R03-T02",
+    "requirement_id": "R03",
+    "technique": "boundary value analysis",
+    "interface": "slugify",
+    "expected": "abc-def",
+    "actual": "abc-def"
+  },
+  {
+    "name": "test_documented_behaviour[R03-T03]",
+    "outcome": "passed",
+    "case_id": "R03-T03",
+    "requirement_id": "R03",
+    "technique": "boundary value analysis",
+    "interface": "slugify",
+    "expected": "abc-def",
+    "actual": "abc-def"
+  },
+  {
+    "name": "test_documented_behaviour[R04-T01]",
+    "outcome": "passed",
+    "case_id": "R04-T01",
+    "requirement_id": "R04",
+    "technique": "paired whole-word and character truncation",
+    "interface": "smart_truncate",
+    "expected": "alpha b",
+    "actual": "alpha b"
+  },
+  {
+    "name": "test_documented_behaviour[R04-T02]",
+    "outcome": "passed",
+    "case_id": "R04-T02",
+    "requirement_id": "R04",
+    "technique": "paired whole-word and character truncation",
+    "interface": "smart_truncate",
+    "expected": "alpha",
+    "actual": "alpha"
+  },
+  {
+    "name": "test_documented_behaviour[R04-T03]",
+    "outcome": "passed",
+    "case_id": "R04-T03",
+    "requirement_id": "R04",
+    "technique": "paired whole-word and character truncation",
+    "interface": "smart_truncate",
+    "expected": "alpha beta",
+    "actual": "alpha beta"
+  },
+  {
+    "name": "test_documented_behaviour[R05-T01]",
+    "outcome": "passed",
+    "case_id": "R05-T01",
+    "requirement_id": "R05",
+    "technique": "end-to-end normal and error paths",
+    "interface": "cli",
+    "expected": {
+      "exit_code": 0,
+      "stdout": "alpha\n"
+    },
+    "actual": {
+      "exit_code": 0,
+      "stdout": "alpha\n",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "test_documented_behaviour[R05-T02]",
+    "outcome": "passed",
+    "case_id": "R05-T02",
+    "requirement_id": "R05",
+    "technique": "end-to-end normal and error paths",
+    "interface": "cli",
+    "expected": {
+      "exit_code": 2,
+      "stdout": "",
+      "stderr_contains": "--max-length"
+    },
+    "actual": {
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: __main__.py [-h] [--stdin] [--no-entities] [--no-decimal]\n                   [--no-hexadecimal] [--max-length MAX_LENGTH]\n                   [--word-boundary] [--save-order] [--separator SEPARATOR]\n                   [--stopwords STOPWORDS [STOPWORDS ...]]\n                   [--regex-pattern REGEX_PATTERN] [--no-lowercase]\n                   [--replacements REPLACEMENTS [REPLACEMENTS ...]]\n                   [--allow-unicode]\n                   [input_string ...]\n__main__.py: error: argument --max-length: invalid int value: 'oops'\n"
+    }
+  },
+  {
+    "name": "test_documented_behaviour[R06-T01]",
+    "outcome": "passed",
+    "case_id": "R06-T01",
+    "requirement_id": "R06",
+    "technique": "functional test",
+    "interface": "slugify",
+    "expected": "quick-fox",
+    "actual": "quick-fox"
+  }
+]

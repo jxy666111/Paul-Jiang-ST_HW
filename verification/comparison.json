@@ -1,0 +1,66 @@
+{
+  "baseline": {
+    "run": "project-baseline-20261202T161825.883325Z",
+    "pytest": {
+      "passed": 17,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "coverage": {
+      "lines_executed": 108,
+      "lines_measured": 166,
+      "line_percent": 65.06,
+      "branches_executed": 35,
+      "branches_measured": 66,
+      "branch_percent": 53.03
+    }
+  },
+  "expanded": {
+    "run": "project-expanded-20261202T162045.439271Z",
+    "pytest": {
+      "passed": 27,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "coverage": {
+      "lines_executed": 115,
+      "lines_measured": 166,
+      "line_percent": 69.28,
+      "branches_executed": 45,
+      "branches_measured": 66,
+      "branch_percent": 68.18
+    }
+  },
+  "coverage_difference": {
+    "lines_added": 7,
+    "lines_lost": 0,
+    "branches_added": 10,
+    "branches_lost": 0
+  },
+  "case_groups": {
+    "R01": 4,
+    "R02": 4,
+    "R03": 5,
+    "R04": 3,
+    "R05": 2,
+    "R06": 1,
+    "R07": 2,
+    "R08": 3,
+    "R09": 3
+  },
+  "notebook": {
+    "run_code_cells": 4,
+    "output_cells": 3
+  },
+  "source_commit": "be92ae358741dcdae78d68bbdb54713a3663278e",
+  "order_control": {
+    "failed_case_ids": [
+      "R03-I02"
+    ],
+    "passed": 4,
+    "failed": 1,
+    "data": "order-control/outcomes.json"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "python_slugify": "8.0.4",
+  "pytest_exit_code": 1,
+  "failed_cases": [
+    "R03-I02"
+  ],
+  "results": [
+    {
+      "case_id": "R03-T01",
+      "outcome": "passed",
+      "actual": "abc-de",
+      "expected": "abc-de"
+    },
+    {
+      "case_id": "R03-T02",
+      "outcome": "passed",
+      "actual": "abc-def",
+      "expected": "abc-def"
+    },
+    {
+      "case_id": "R03-T03",
+      "outcome": "passed",
+      "actual": "abc-def",
+      "expected": "abc-def"
+    },
+    {
+      "case_id": "R03-I01",
+      "outcome": "passed",
+      "actual": {
+        "slug": "a-b-c",
+        "helper_inputs": []
+      },
+      "expected": {
+        "slug": "a-b-c",
+        "helper_inputs": []
+      }
+    },
+    {
+      "case_id": "R03-I02",
+      "outcome": "failed",
+      "actual": {
+        "slug": "a",
+        "helper_inputs": [
+          "A!!! B C"
+        ]
+      },
+      "expected": {
+        "slug": "a-b",
+        "helper_inputs": [
+          "a-b-c"
+        ]
+      }
+    }
+  ]
+}

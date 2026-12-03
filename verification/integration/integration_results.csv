@@ -1,0 +1,8 @@
+﻿case_id,input_text,options,expected,actual,outcome
+R03-I01,A!!! B C,"{""max_length"": 0}","{""slug"": ""a-b-c"", ""helper_inputs"": []}","{""slug"": ""a-b-c"", ""helper_inputs"": []}",passed
+R03-I02,A!!! B C,"{""max_length"": 3}","{""slug"": ""a-b"", ""helper_inputs"": [""a-b-c""]}","{""slug"": ""a-b"", ""helper_inputs"": [""a-b-c""]}",passed
+R07-T01,Rock &amp; Roll,"{""entities"": true}","""rock-roll""","""rock-roll""",passed
+R07-T02,Rock &amp; Roll,"{""entities"": false}","""rock-amp-roll""","""rock-amp-roll""",passed
+R09-T01,VIP Fox Run,"{""replacements"": [], ""stopwords"": [""the""], ""max_length"": 3}","""vip""","""vip""",passed
+R09-T02,VIP Fox Run,"{""replacements"": [[""VIP"", ""THE""]], ""stopwords"": [], ""max_length"": 3}","""the""","""the""",passed
+R09-T03,VIP Fox Run,"{""replacements"": [[""VIP"", ""THE""]], ""stopwords"": [""the""], ""max_length"": 3}","""fox""","""fox""",passed

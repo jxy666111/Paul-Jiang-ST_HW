@@ -1,0 +1,24 @@
+--- release/slugify/slugify.py
++++ control/slugify/slugify.py
+@@ -105,6 +105,10 @@
+     :return (str):
+     """
+ 
++    # smart truncate if requested
++    if max_length > 0:
++        text = smart_truncate(text, max_length, word_boundary, DEFAULT_SEPARATOR, save_order)
++
+     # user-specific replacements
+     if replacements:
+         for old, new in replacements:
+@@ -187,10 +191,6 @@
+         for old, new in replacements:
+             text = text.replace(old, new)
+ 
+-    # smart truncate if requested
+-    if max_length > 0:
+-        text = smart_truncate(text, max_length, word_boundary, DEFAULT_SEPARATOR, save_order)
+-
+     if separator != DEFAULT_SEPARATOR:
+         text = text.replace(DEFAULT_SEPARATOR, separator)
+ 

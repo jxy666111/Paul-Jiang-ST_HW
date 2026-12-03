@@ -1,0 +1,23 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.13, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\CodexScratch\st-integration-20261202-qyaee6qu\improved
+plugins: platformdirs-4.14.9, cov-7.1.0
+collected 27 items
+
+tests\test_documented_behaviour.py ...........................           [100%]
+
+- generated xml file: C:\CodexScratch\st-integration-20261202-qyaee6qu\improved\evidence\project-expanded-20261202T162045.439271Z\pytest.xml -
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.13-final-0 _______________
+
+Name                                                                                 Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------------------------------------------
+C:\CodexScratch\st-clean-qa-tu3u29hq\venv\Lib\site-packages\slugify\__init__.py         10      0      0      0   100%
+C:\CodexScratch\st-clean-qa-tu3u29hq\venv\Lib\site-packages\slugify\__main__.py         41     41     12      0     0%   1-69
+C:\CodexScratch\st-clean-qa-tu3u29hq\venv\Lib\site-packages\slugify\__version__.py       8      0      0      0   100%
+C:\CodexScratch\st-clean-qa-tu3u29hq\venv\Lib\site-packages\slugify\slugify.py          92     10     50      9    87%   47, 56, 60->59, 69, 115, 129, 136->143, 139-140, 143->150, 146-147, 182
+C:\CodexScratch\st-clean-qa-tu3u29hq\venv\Lib\site-packages\slugify\special.py          15      0      4      0   100%
+--------------------------------------------------------------------------------------------------------------------------------
+TOTAL                                                                                  166     51     66      9    69%
+Coverage JSON written to file C:\CodexScratch\st-integration-20261202-qyaee6qu\improved\evidence\project-expanded-20261202T162045.439271Z\coverage.json
+============================= 27 passed in 0.33s ==============================

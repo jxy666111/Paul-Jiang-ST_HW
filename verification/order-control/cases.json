@@ -1,0 +1,70 @@
+[
+  {
+    "id": "R03-T01",
+    "requirement_id": "R03",
+    "interface": "slugify",
+    "technique": "boundary value analysis",
+    "text": "ABC DEF",
+    "options": {
+      "max_length": 6
+    },
+    "expected": "abc-de",
+    "reason": "One character below the normalised length of seven."
+  },
+  {
+    "id": "R03-T02",
+    "requirement_id": "R03",
+    "interface": "slugify",
+    "technique": "boundary value analysis",
+    "text": "ABC DEF",
+    "options": {
+      "max_length": 7
+    },
+    "expected": "abc-def",
+    "reason": "At the normalised length of seven."
+  },
+  {
+    "id": "R03-T03",
+    "requirement_id": "R03",
+    "interface": "slugify",
+    "technique": "boundary value analysis",
+    "text": "ABC DEF",
+    "options": {
+      "max_length": 8
+    },
+    "expected": "abc-def",
+    "reason": "One character above the normalised length of seven."
+  },
+  {
+    "id": "R03-I01",
+    "requirement_id": "R03",
+    "interface": "traced_slugify",
+    "technique": "paired integration test for normalisation and truncation",
+    "text": "A!!! B C",
+    "options": {
+      "max_length": 0
+    },
+    "expected": {
+      "slug": "a-b-c",
+      "helper_inputs": []
+    },
+    "reason": "With no limit, the punctuation and space after A collapse to one separator. In release 8.0.4 the entry point skips the truncation helper on this path."
+  },
+  {
+    "id": "R03-I02",
+    "requirement_id": "R03",
+    "interface": "traced_slugify",
+    "technique": "paired integration test for normalisation and truncation",
+    "text": "A!!! B C",
+    "options": {
+      "max_length": 3
+    },
+    "expected": {
+      "slug": "a-b",
+      "helper_inputs": [
+        "a-b-c"
+      ]
+    },
+    "reason": "In release 8.0.4 the helper receives a-b-c and returns its first three characters, a-b. Taking the first three characters of the raw input instead would leave A!! and produce a."
+  }
+]
