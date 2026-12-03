@@ -1,0 +1,71 @@
+{
+  "R01": {
+    "title": "Default title normalisation",
+    "interface": "slugify",
+    "method": "equivalence partitioning",
+    "allowed": []
+  },
+  "R02": {
+    "title": "Letter case and separator options",
+    "interface": "slugify",
+    "method": "2 x 2 option combinations",
+    "allowed": [
+      "keep_case",
+      "separator"
+    ]
+  },
+  "R03": {
+    "title": "Length limit at the normalised text boundary",
+    "interface": "slugify",
+    "method": "boundary value analysis and normalisation-to-truncation integration",
+    "allowed": [
+      "length"
+    ]
+  },
+  "R04": {
+    "title": "Whole-word truncation helper",
+    "interface": "smart_truncate",
+    "method": "paired whole-word and character truncation",
+    "allowed": [
+      "length",
+      "whole_words"
+    ]
+  },
+  "R05": {
+    "title": "Command-line options and invalid numeric input",
+    "interface": "cli",
+    "method": "end-to-end normal and error paths",
+    "allowed": [
+      "length",
+      "whole_words"
+    ]
+  },
+  "R06": {
+    "title": "Remove configured stopwords",
+    "interface": "slugify",
+    "method": "functional test",
+    "allowed": [],
+    "preset_only": true
+  },
+  "R07": {
+    "title": "HTML entity decoding and punctuation removal",
+    "interface": "slugify",
+    "method": "paired integration test with entity decoding on and off",
+    "allowed": [],
+    "preset_only": true
+  },
+  "R08": {
+    "title": "ASCII transliteration and Unicode normalisation",
+    "interface": "slugify",
+    "method": "option comparison and canonical-equivalence testing",
+    "allowed": [],
+    "preset_only": true
+  },
+  "R09": {
+    "title": "Token replacement, stopword filtering and the length cap",
+    "interface": "slugify",
+    "method": "controlled integration test for the order of three processing stages",
+    "allowed": [],
+    "preset_only": true
+  }
+}
